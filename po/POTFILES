@@ -365,6 +365,8 @@ src/js/mujs/unibar.c
 src/js/mujs/unibar.h
 src/js/mujs/url.c
 src/js/mujs/url.h
+src/js/mujs/urlsearchparams.cpp
+src/js/mujs/urlsearchparams.h
 src/js/mujs/window.c
 src/js/mujs/window.h
 src/js/mujs/xhr.c
@@ -840,6 +842,8 @@ src/terminal/screen.c
 src/terminal/screen.h
 src/terminal/sixel.c
 src/terminal/sixel.h
+src/terminal/sixel2.cpp
+src/terminal/sixel2.h
 src/terminal/stb_image.h
 src/terminal/tab.c
 src/terminal/tab.h
