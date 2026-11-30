@@ -706,7 +706,10 @@ if not compiler.links('''#include <stdint.h>
 endif
 
 if conf_data.get('CONFIG_QUICKJS')
-    quickjsdeps = dependency('quickjs-ng', 'qjs', static: st)
+    quickjsdeps = dependency('quickjs-ng', static: st, version: '>=0.18.0', required: false)
+    if not quickjsdeps.found()
+        quickjsdeps = dependency('qjs', static: st)
+    endif
     deps += quickjsdeps
     deps += dep_atomic
 else
