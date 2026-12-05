@@ -5,6 +5,21 @@ You can see the complete list of recent changes, bugfixes and new features
 in the https://github.com/rkd77/felinks.git[gitweb interface]. See the ChangeLog
 file for details.
 
+ELinks 0.20.1
+-------------
+
+Released on 2026-12-05
+
+* fix Python detection in autotools #436
+* Use Meson Python discovery for embedding dependency #443
+* update tetris.html #438
+* jxl support
+* sixel encoder ported from chawan (including transparent images support)
+* bool options document.browse.images.kitty and document.browse.images.sixel
+* view-image-in-document action (unbound)
+* quickjs-ng 0.18.0 or newer is required for builds with -Dquickjs=true
+* searching url fragments is case sensitive #445
+
 ELinks 0.20.0
 -------------
 
