@@ -256,8 +256,11 @@ get_fragment_content_type(struct cache_entry *cached)
 	if (!sample)
 		return NULL;
 
-	if (c_strcasestr((const char *)sample, "<html>"))
+	if (c_strcasestr((const char *)sample, "<html>")) {
 		ctype = stracpy("text/html");
+	} else if (c_strcasestr((const char *)sample, "<rss")) {
+		ctype = stracpy("application/rss+xml");
+	}
 
 	mem_free(sample);
 
@@ -279,6 +282,13 @@ get_content_type(struct cache_entry *cached)
 	if (cached->head) {
 		ctype = get_cache_header_content_type(cached);
 		if (ctype && *ctype) {
+			if (!c_strcasecmp(ctype, "text/xml")) {
+				char *ctype2 = get_fragment_content_type(cached);
+
+				if (ctype2) {
+					mem_free_set(&ctype, ctype2);
+				}
+			}
 			cached->content_type = ctype;
 			return ctype;
 		}
