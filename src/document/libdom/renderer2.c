@@ -351,13 +351,7 @@ walk_tree2(struct document *document, dom_node *node)
 		dom_node_unref(child);
 		child = next_child;
 	}
-
-	int offset = find_offset(document->element_map_rev, node);
-
-	if (offset <= 0) {
-		return;
-	}
-	struct node_rect *tab = get_element_rect(document, offset);
+	struct node_rect *tab = get_element_rect(document, node);
 
 	if (!tab) {
 		return;
@@ -372,12 +366,7 @@ walk_tree2(struct document *document, dom_node *node)
 	while (child != NULL) {
 		/* Loop though all node's children */
 		dom_node *next_child;
-		int offset_i = find_offset(document->element_map_rev, child);
-
-		if (offset_i <= 0) {
-			goto next;
-		}
-		struct node_rect *rect_i = get_element_rect(document, offset_i);
+		struct node_rect *rect_i = get_element_rect(document, child);
 
 		if (!rect_i) {
 			goto next;
@@ -426,12 +415,7 @@ walk_tree2_color(struct terminal *term, struct el_box *box, struct document *doc
 		fprintf(stderr, "Exception raised for node_get_first_child\n");
 		return;
 	}
-	int offset = find_offset(document->element_map_rev, node);
-
-	if (offset <= 0) {
-		return;
-	}
-	struct node_rect *tab = get_element_rect(document, offset);
+	struct node_rect *tab = get_element_rect(document, node);
 
 	if (!tab) {
 		return;
@@ -727,20 +711,20 @@ walk2(struct document *document)
 	dom_node_unref(root);
 }
 
-static int prev_offset = 0;
+static void *prev_node = NULL;
 static struct node_rect *prev_element = NULL;
 
 struct node_rect *
-get_element_rect(struct document *document, int offset)
+get_element_rect(struct document *document, void *node)
 {
 	ELOG
-	if (offset == prev_offset) {
+	if (node == prev_node) {
 		return prev_element;
 	}
-	struct hash_item *item = get_hash_item(document->hh, (const char *)&offset, sizeof(offset));
+	struct hash_item *item = get_hash_item(document->hh, (const char *)&node, sizeof(node));
 
 	if (item) {
-		prev_offset = offset;
+		prev_node = node;
 		prev_element = item->value;
 
 		return prev_element;
@@ -754,18 +738,18 @@ get_element_rect(struct document *document, int offset)
 	n->y0 = INT_MAX;
 	n->x1 = 0;
 	n->y1 = 0;
-	n->offset = offset;
+	n->node = node;
 
-	char *key = memacpy((const char *)&offset, sizeof(offset));
+	char *key = memacpy((const char *)&node, sizeof(node));
 
 	if (key) {
-		item = add_hash_item(document->hh, key, sizeof(offset), n);
+		item = add_hash_item(document->hh, key, sizeof(node), n);
 	}
 	if (!item) {
 		mem_free(n);
 		return NULL;
 	}
-	prev_offset = offset;
+	prev_node = node;
 	prev_element = n;
 
 	return n;
@@ -792,17 +776,17 @@ scan_document(struct document *document)
 	if (!document->hh) {
 		return;
 	}
-	prev_offset = 0;
+	prev_node = NULL;
 	prev_element = NULL;
 
 	for (y = 0; y < document->height; y++) {
 		for (x = 0; x < document->data[y].length; x++) {
-			int offset = document->data[y].ch.chars[x].number - (void *)document->text.source;
+			void *node = document->data[y].ch.chars[x].node;
 
-			if (!offset) {
+			if (!node) {
 				continue;
 			}
-			struct node_rect *tab = get_element_rect(document, offset);
+			struct node_rect *tab = get_element_rect(document, node);
 
 			if (!tab) {
 				continue;
@@ -823,7 +807,7 @@ scan_document(struct document *document)
 		}
 	}
 //	dump_results(document);
-	prev_offset = 0;
+	prev_node = NULL;
 	prev_element = NULL;
 	document->scanned = 1;
 	walk2(document);

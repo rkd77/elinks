@@ -5,7 +5,9 @@
 #endif
 
 #include <errno.h>
+#include <inttypes.h>
 #include <stdarg.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -883,6 +885,18 @@ start_element(struct element_info *ei,
 		mem_free(a); \
 	}
 
+#ifdef CONFIG_ECMASCRIPT
+	char *elid = get_attr_val(attr, "elid", html_context->doc_cp);
+
+	if (!elid) {
+		html_context->current_node = NULL;
+	} else {
+		uintptr_t value = (uintptr_t)strtoumax(elid, NULL, 16);
+
+		mem_free(elid);
+		html_context->current_node = (void *)value;
+	}
+#endif
 	char *a;
 	struct par_attrib old_format;
 	int restore_format;

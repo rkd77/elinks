@@ -555,14 +555,8 @@ mjs_element_get_property_clientHeight(js_State *J)
 		js_pushnumber(J, height);
 		return;
 	}
-	int offset = find_offset(document->element_map_rev, el);
-
-	if (offset <= 0) {
-		js_pushnumber(J, 0);
-		return;
-	}
 	scan_document(document);
-	struct node_rect *rect = get_element_rect(document, offset);
+	struct node_rect *rect = get_element_rect(document, el);
 
 	if (!rect) {
 		js_pushnumber(J, 0);
@@ -636,15 +630,8 @@ mjs_element_get_property_clientWidth(js_State *J)
 		js_pushnumber(J, width);
 		return;
 	}
-
-	int offset = find_offset(document->element_map_rev, el);
-
-	if (offset <= 0) {
-		js_pushnumber(J, 0);
-		return;
-	}
 	scan_document(document);
-	struct node_rect *rect = get_element_rect(document, offset);
+	struct node_rect *rect = get_element_rect(document, el);
 
 	if (!rect) {
 		js_pushnumber(J, 0);
@@ -1274,14 +1261,8 @@ mjs_element_get_property_offsetLeft(js_State *J)
 		js_pushnumber(J, 0);
 		return;
 	}
-	int offset = find_offset(document->element_map_rev, el);
-
-	if (offset <= 0) {
-		js_pushnumber(J, 0);
-		return;
-	}
 	scan_document(document);
-	struct node_rect *rect = get_element_rect(document, offset);
+	struct node_rect *rect = get_element_rect(document, el);
 
 	if (!rect) {
 		js_pushnumber(J, 0);
@@ -1299,13 +1280,7 @@ mjs_element_get_property_offsetLeft(js_State *J)
 		js_pushnumber(J, 0);
 		return;
 	}
-	int offset_parent = find_offset(document->element_map_rev, node);
-
-	if (offset_parent <= 0) {
-		js_pushnumber(J, 0);
-		return;
-	}
-	struct node_rect *rect_parent = get_element_rect(document, offset_parent);
+	struct node_rect *rect_parent = get_element_rect(document, node);
 
 	if (!rect_parent) {
 		js_pushnumber(J, 0);
@@ -1373,14 +1348,8 @@ mjs_element_get_property_offsetTop(js_State *J)
 		js_pushnumber(J, 0);
 		return;
 	}
-	int offset = find_offset(document->element_map_rev, el);
-
-	if (offset <= 0) {
-		js_pushnumber(J, 0);
-		return;
-	}
 	scan_document(document);
-	struct node_rect *rect = get_element_rect(document, offset);
+	struct node_rect *rect = get_element_rect(document, el);
 
 	if (!rect) {
 		js_pushnumber(J, 0);
@@ -1398,13 +1367,7 @@ mjs_element_get_property_offsetTop(js_State *J)
 		js_pushnumber(J, 0);
 		return;
 	}
-	int offset_parent = find_offset(document->element_map_rev, node);
-
-	if (offset_parent <= 0) {
-		js_pushnumber(J, 0);
-		return;
-	}
-	struct node_rect *rect_parent = get_element_rect(document, offset_parent);
+	struct node_rect *rect_parent = get_element_rect(document, node);
 
 	if (!rect_parent) {
 		js_pushnumber(J, 0);
@@ -3337,7 +3300,6 @@ mjs_element_getBoundingClientRect(js_State *J)
 
 	x = y = width = height = top = right = bottom = left = 0;
 	bool root;
-	int offset;
 	struct node_rect *rect;
 
 	if (!document) {
@@ -3362,13 +3324,8 @@ mjs_element_getBoundingClientRect(js_State *J)
 		width = doc_view->box.width * ses->tab->term->cell_width;
 		goto ret;
 	}
-	offset = find_offset(document->element_map_rev, el);
-
-	if (offset <= 0) {
-		goto ret;
-	}
 	scan_document(document);
-	rect = get_element_rect(document, offset);
+	rect = get_element_rect(document, el);
 
 	if (!rect) {
 		goto ret;

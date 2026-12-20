@@ -485,7 +485,7 @@ draw_doc(struct session *ses, struct document_view *doc_view, int active)
 
 			if (!found) {
 				for (;cx < data[im.cy].length; cx++) {
-					if (im.number == data[im.cy].ch.chars[cx].number) {
+					if (im.number == data[im.cy].ch.chars[cx].node) {
 						found = 1;
 						break;
 					}
@@ -594,7 +594,7 @@ draw_doc(struct session *ses, struct document_view *doc_view, int active)
 
 			if (!found) {
 				for (;x < data[im.cy].length; x++) {
-					if (im.image_number == data[im.cy].ch.chars[x].number) {
+					if (im.image_number == data[im.cy].ch.chars[x].node) {
 						found = 1;
 						break;
 					}

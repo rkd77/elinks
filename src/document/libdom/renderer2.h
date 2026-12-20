@@ -13,7 +13,8 @@ struct string;
 struct terminal;
 
 struct node_rect {
-	int x0, y0, x1, y1, offset;
+	int x0, y0, x1, y1;
+	void *node;
 };
 
 void render_xhtml_document(struct cache_entry *cached, struct document *document, struct string *buffer);
@@ -32,7 +33,7 @@ void try_to_color(struct terminal *term, struct el_box *box, struct document *do
 #endif
 
 void scan_document(struct document *document);
-struct node_rect *get_element_rect(struct document *document, int offset);
+struct node_rect *get_element_rect(struct document *document, void *node);
 
 #ifdef __cplusplus
 }

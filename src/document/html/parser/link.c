@@ -336,7 +336,7 @@ again:
 	}
 	int xw = (im->width + document->options.cell_width - 1) / document->options.cell_width;
 	int y;
-	im->number = html_top->name;
+	im->number = html_context->current_node;
 	im->ID = im_number;
 	im->compressed = compressed;
 
@@ -444,7 +444,7 @@ again:
 	int how_many = (height + document->options.cell_height - 1) / document->options.cell_height;
 	int xw = (im->width + document->options.cell_width - 1) / document->options.cell_width;
 	int y;
-	im->image_number = html_top->name;
+	im->image_number = html_context->current_node;
 
 	for (y = 0; y < how_many; y++) {
 		int x;

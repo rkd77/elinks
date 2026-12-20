@@ -137,9 +137,7 @@ struct html_context {
 	int table_level;
 
 	int image_number;
-
-	void *current_number;
-
+	void *current_node;
 
 	/* For:
 	 * html/parser/forms.c
