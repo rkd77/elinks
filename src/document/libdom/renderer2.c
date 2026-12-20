@@ -180,6 +180,7 @@ dump_dom_element(void *mapa, void *mapa_rev, struct string *buf, dom_node *node,
 
 	/* Get string data and print element name */
 	add_lowercase_to_string(buf, dom_string_data(node_name), dom_string_byte_length(node_name));
+	add_format_to_string(buf, " elid=\"%p\"", node);
 
 	if (strcmp(dom_string_data(node_name), "BR") == 0) {
 		add_char_to_string(buf, '/');
