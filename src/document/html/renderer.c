@@ -1414,7 +1414,7 @@ new_link(struct html_context *html_context, const char *name, int namelen)
 				: elformat.color.clink;
 
 #ifdef CONFIG_ECMASCRIPT
-	link->node = html_context->current_node;
+	link->node = html_top->node;
 #endif
 
 	init_link_event_hooks(html_context, link);

@@ -345,6 +345,9 @@ html_focusable(struct html_context *html_context, char *a)
 	mem_free_set(&elformat.onkeydown, get_attr_val(a, "onkeydown", cp));
 	mem_free_set(&elformat.onkeyup, get_attr_val(a, "onkeyup", cp));
 	mem_free_set(&elformat.onkeypress, get_attr_val(a, "onkeypress", cp));
+#ifdef CONFIG_ECMASCRIPT
+	html_top->node = html_context->current_node;
+#endif
 }
 
 void
