@@ -170,7 +170,7 @@ js_element_get_property_checked(JSContext *ctx, JSValueConst this_val)
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		return JS_UNDEFINED;
@@ -186,14 +186,7 @@ js_element_get_property_checked(JSContext *ctx, JSValueConst this_val)
 		return JS_UNDEFINED;
 	}
 	//dom_node_ref(el);
-
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		//dom_node_unref(el);
-		return JS_UNDEFINED;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		//dom_node_unref(el);
@@ -240,7 +233,7 @@ js_element_set_property_checked(JSContext *ctx, JSValueConst this_val, JSValue v
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		return JS_UNDEFINED;
@@ -256,14 +249,7 @@ js_element_set_property_checked(JSContext *ctx, JSValueConst this_val, JSValue v
 		return JS_UNDEFINED;
 	}
 	//dom_node_ref(el);
-
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		//dom_node_unref(el);
-		return JS_UNDEFINED;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		//dom_node_unref(el);
@@ -1841,7 +1827,7 @@ js_element_get_property_value(JSContext *ctx, JSValueConst this_val)
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		return JS_UNDEFINED;
@@ -1857,13 +1843,7 @@ js_element_get_property_value(JSContext *ctx, JSValueConst this_val)
 		return JS_UNDEFINED;
 	}
 	//dom_node_ref(el);
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		//dom_node_unref(el);
-		return JS_UNDEFINED;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		//dom_node_unref(el);
@@ -2698,7 +2678,7 @@ js_element_set_property_value(JSContext *ctx, JSValueConst this_val, JSValue val
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		return JS_UNDEFINED;
@@ -2714,13 +2694,7 @@ js_element_set_property_value(JSContext *ctx, JSValueConst this_val, JSValue val
 		return JS_UNDEFINED;
 	}
 	//dom_node_ref(el);
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		//dom_node_unref(el);
-		return JS_UNDEFINED;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		//dom_node_unref(el);
@@ -3201,7 +3175,7 @@ js_element_click(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *
 	struct document_view *doc_view;
 	struct document *doc;
 	struct session *ses;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		return JS_UNDEFINED;
@@ -3217,13 +3191,7 @@ js_element_click(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *
 		return JS_UNDEFINED;
 	}
 	//dom_node_ref(el);
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		//dom_node_unref(el);
-		return JS_UNDEFINED;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		//dom_node_unref(el);
@@ -3490,7 +3458,7 @@ js_element_focus(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *
 	struct view_state *vs = interpreter->vs;
 	struct document_view *doc_view;
 	struct document *doc;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		return JS_UNDEFINED;
@@ -3506,13 +3474,7 @@ js_element_focus(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *
 		return JS_UNDEFINED;
 	}
 	//dom_node_ref(el);
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		//dom_node_unref(el);
-		return JS_UNDEFINED;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		//dom_node_unref(el);

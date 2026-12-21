@@ -488,15 +488,11 @@ ecmascript_current_link_evhook(struct document_view *doc_view, enum script_event
 	if (!link) return -1;
 	if (!doc_view->vs->ecmascript) return -1;
 
-	void *mapa = (void *)doc_view->document->element_map;
+	dom_node *elem = (dom_node *)link->node;
 
-	if (mapa) {
-		dom_node *elem = (dom_node *)find_in_map(mapa, link->element_offset);
-
-		if (elem) {
-			const char *event_name = script_event_hook_name[(int)type];
-			check_element_event(doc_view->vs->ecmascript, elem, event_name, NULL);
-		}
+	if (elem) {
+		const char *event_name = script_event_hook_name[(int)type];
+		check_element_event(doc_view->vs->ecmascript, elem, event_name, NULL);
 	}
 
 	if (!link->event_hooks) return -1;

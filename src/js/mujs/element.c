@@ -162,7 +162,7 @@ mjs_element_get_property_checked(js_State *J)
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		js_pushundefined(J);
@@ -180,13 +180,7 @@ mjs_element_get_property_checked(js_State *J)
 		js_pushundefined(J);
 		return;
 	}
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		js_pushundefined(J);
-		return;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		js_pushundefined(J);
@@ -1664,7 +1658,7 @@ mjs_element_get_property_value(js_State *J)
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		js_pushundefined(J);
@@ -1682,13 +1676,7 @@ mjs_element_get_property_value(js_State *J)
 		js_pushundefined(J);
 		return;
 	}
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		js_pushundefined(J);
-		return;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		js_pushundefined(J);
@@ -1830,7 +1818,7 @@ mjs_element_set_property_checked(js_State *J)
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		js_pushundefined(J);
@@ -1848,13 +1836,7 @@ mjs_element_set_property_checked(js_State *J)
 		js_pushundefined(J);
 		return;
 	}
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		js_pushundefined(J);
-		return;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		js_pushundefined(J);
@@ -2509,7 +2491,7 @@ mjs_element_set_property_value(js_State *J)
 	struct el_form_control *fc;
 	struct form_state *fs;
 	struct link *link;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		js_pushundefined(J);
@@ -2527,13 +2509,7 @@ mjs_element_set_property_value(js_State *J)
 		js_pushundefined(J);
 		return;
 	}
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		js_pushundefined(J);
-		return;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		js_pushundefined(J);
@@ -2894,7 +2870,7 @@ mjs_element_click(js_State *J)
 	struct document_view *doc_view;
 	struct document *doc;
 	struct session *ses;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		js_pushundefined(J);
@@ -2912,13 +2888,7 @@ mjs_element_click(js_State *J)
 		js_pushundefined(J);
 		return;
 	}
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		js_pushundefined(J);
-		return;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		js_pushundefined(J);
@@ -3157,7 +3127,7 @@ mjs_element_focus(js_State *J)
 	struct view_state *vs = interpreter->vs;
 	struct document_view *doc_view;
 	struct document *doc;
-	int offset, linknum;
+	int linknum;
 
 	if (!vs) {
 		js_pushundefined(J);
@@ -3175,13 +3145,7 @@ mjs_element_focus(js_State *J)
 		js_pushundefined(J);
 		return;
 	}
-	offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		js_pushundefined(J);
-		return;
-	}
-	linknum = get_link_number_by_offset(doc, offset);
+	linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		js_pushundefined(J);

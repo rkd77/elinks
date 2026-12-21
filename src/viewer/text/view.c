@@ -1434,14 +1434,10 @@ try_form_action(struct session *ses, struct document_view *doc_view,
 
 #if defined(CONFIG_ECMASCRIPT_SMJS) || defined(CONFIG_QUICKJS) || defined(CONFIG_MUJS)
 	if (ses->insert_mode == INSERT_MODE_ON) {
-		void *mapa = doc_view->document->element_map;
+		dom_node *element = (dom_node *)link->node;
 
-		if (mapa) {
-			dom_node *element = (dom_node *)find_in_map(mapa, link->element_offset);
-
-			if (element) {
-				check_events_for_element(doc_view->vs->ecmascript, element, ev);
-			}
+		if (element) {
+			check_events_for_element(doc_view->vs->ecmascript, element, ev);
 		}
 
 		if (!current_link_evhook(doc_view, SEVHOOK_ONKEYDOWN)) {

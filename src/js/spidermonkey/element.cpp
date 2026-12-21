@@ -381,13 +381,7 @@ element_get_property_checked(JSContext *ctx, unsigned int argc, JS::Value *vp)
 	if (!el) {
 		return true;
 	}
-	int offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		return true;
-	}
-
-	int linknum = get_link_number_by_offset(doc, offset);
+	int linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		return true;
@@ -3042,13 +3036,7 @@ element_get_property_value(JSContext *ctx, unsigned int argc, JS::Value *vp)
 	if (!el) {
 		return true;
 	}
-	int offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		return true;
-	}
-
-	int linknum = get_link_number_by_offset(doc, offset);
+	int linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		return true;
@@ -3348,13 +3336,7 @@ element_set_property_checked(JSContext *ctx, unsigned int argc, JS::Value *vp)
 	if (!el) {
 		return true;
 	}
-	int offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		return true;
-	}
-
-	int linknum = get_link_number_by_offset(doc, offset);
+	int linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		return true;
@@ -4248,13 +4230,7 @@ element_set_property_value(JSContext *ctx, unsigned int argc, JS::Value *vp)
 	if (!el) {
 		return true;
 	}
-	int offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		return true;
-	}
-
-	int linknum = get_link_number_by_offset(doc, offset);
+	int linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		return true;
@@ -4775,13 +4751,7 @@ element_click(JSContext *ctx, unsigned int argc, JS::Value *rval)
 	if (!el) {
 		return true;
 	}
-	int offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		return true;
-	}
-
-	int linknum = get_link_number_by_offset(doc, offset);
+	int linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		return true;
@@ -5082,13 +5052,7 @@ element_focus(JSContext *ctx, unsigned int argc, JS::Value *rval)
 	if (!el) {
 		return true;
 	}
-	int offset = find_offset(doc->element_map_rev, el);
-
-	if (offset < 0) {
-		return true;
-	}
-
-	int linknum = get_link_number_by_offset(doc, offset);
+	int linknum = get_link_number_by_node(doc, el);
 
 	if (linknum < 0) {
 		return true;

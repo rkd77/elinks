@@ -121,7 +121,7 @@ struct link {
 	enum link_type type;
 
 #ifdef CONFIG_ECMASCRIPT
-	int element_offset;
+	void *node;
 #endif
 	char *where;
 	char *target;
@@ -217,8 +217,9 @@ struct search {
 #endif
 
 #ifdef CONFIG_ECMASCRIPT
-struct offset_linknum {
-	int offset, linknum;
+struct node_linknum {
+	void *node;
+	int linknum;
 };
 #endif
 
@@ -246,7 +247,7 @@ struct document {
 	struct uri_list ecmascript_imports;
 	int ecmascript_counter;
 	char *body_onkeypress;
-	struct offset_linknum *offset_linknum;
+	struct node_linknum *node_linknum;
 #endif
 #ifdef CONFIG_LIBDOM
 	void *dom;
@@ -316,7 +317,7 @@ struct document {
 
 	enum cp_status cp_status;
 	unsigned int links_sorted:1; /**< whether links are already sorted */
-	unsigned int offset_sorted:1;
+	unsigned int nodes_sorted:1;
 	unsigned int scanned:1;
 
 	struct el_box clipboard_box;
@@ -370,7 +371,7 @@ int get_format_cache_refresh_count(void);
 void shrink_format_cache(int);
 
 #ifdef CONFIG_ECMASCRIPT
-int get_link_number_by_offset(struct document *document, int offset);
+int get_link_number_by_node(struct document *document, void *node);
 #endif
 
 extern struct module document_module;
