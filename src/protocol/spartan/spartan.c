@@ -324,7 +324,14 @@ spartan_got_header(struct socket *socket, struct read_buffer *rb)
 	spartan->code = h;
 
 	if (h == 3) {
-		char *url = memacpy(rb->data + 2, a - 3);
+		char *url;
+
+		/* "3 <META>\r\n": META starts at 2 and ends at a - 1. */
+		if (a < 3) {
+			abort_connection(conn, connection_state(S_HTTP_ERROR));
+			return;
+		}
+		url = memacpy(rb->data + 2, a - 3);
 
 		if (!url) {
 			abort_connection(conn, connection_state(S_OUT_OF_MEM));

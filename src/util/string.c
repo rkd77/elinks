@@ -79,6 +79,8 @@ memacpy(const char *src, int len)
 
 	assertm(len >= 0, "[memacpy]");
 	if_assert_failed { len = 0; }
+	/* assertm() is compiled out with CONFIG_FASTMEM: clamp in every build. */
+	if (len < 0) len = 0;
 
 	m = (char *)mem_alloc(len + 1);
 	if (!m) return NULL;

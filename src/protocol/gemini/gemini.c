@@ -322,6 +322,14 @@ gemini_got_header(struct socket *socket, struct read_buffer *rb)
 	}
 	gemini->code = h;
 
+	if ((h >= 30 && h < 40) || h == 10 || h == 11) {
+		/* "<STATUS><SPACE><META>\r\n": META starts at 3 and ends at a - 1. */
+		if (a < 4) {
+			abort_connection(conn, connection_state(S_HTTP_ERROR));
+			return;
+		}
+	}
+
 	if (h >= 30 && h < 40) {
 		char *url = memacpy(rb->data + 3, a - 4);
 
