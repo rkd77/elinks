@@ -688,7 +688,7 @@ free_string_list(LIST_OF(struct string_list_item) *list)
 
 struct string *
 add_to_ecmascript_string_list(LIST_OF(struct ecmascript_string_list_item) *list,
-		   const char *source, int length, int element_offset)
+		   const char *source, int length, void *element_node)
 {
 	ELOG
 	struct ecmascript_string_list_item *item;
@@ -710,7 +710,7 @@ add_to_ecmascript_string_list(LIST_OF(struct ecmascript_string_list_item) *list,
 		return NULL;
 	}
 
-	item->element_offset = element_offset;
+	item->element_node = element_node;
 	item->started = 0;
 
 	add_to_list_end(*list, item);

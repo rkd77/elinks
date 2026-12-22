@@ -164,7 +164,7 @@ add_snippets(struct ecmascript_interpreter *interpreter,
 	for (; doc_current != (struct ecmascript_string_list_item *) doc_snippets;
 	     doc_current = doc_current->next) {
 		add_to_ecmascript_string_list(queued_snippets, doc_current->string.source,
-		                   doc_current->string.length, doc_current->element_offset);
+		                   doc_current->string.length, doc_current->element_node);
 #if 0
 		DBG("Adding snippet\n%.*s\n #####",
 		    doc_current->string.length,
@@ -196,7 +196,7 @@ process_snippets(struct ecmascript_interpreter *interpreter,
 
 		if (*string->source != '^') {
 			/* Evaluate <script>code</script> snippet */
-			ecmascript_eval(interpreter, string, NULL, (*current)->element_offset);
+			ecmascript_eval(interpreter, string, NULL, (*current)->element_node);
 			(*current)->started = 1;
 			continue;
 		}
@@ -287,7 +287,7 @@ process_snippets(struct ecmascript_interpreter *interpreter,
 		if (fragment) {
 			struct string code = INIT_STRING(fragment->data, (int)fragment->length);
 
-			ecmascript_eval(interpreter, &code, NULL, (*current)->element_offset);
+			ecmascript_eval(interpreter, &code, NULL, (*current)->element_node);
 			(*current)->started = 1;
 		}
 	}

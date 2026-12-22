@@ -481,19 +481,14 @@ quickjs_eval(struct ecmascript_interpreter *interpreter,
 	JSValue this_obj = JS_NULL;
 
 	if (vs) {
-		struct document *document = vs->doc_view->document;
-		void *mapa = (void *)document->element_map;
+		dom_node *elem = (dom_node *)interpreter->element_node;
 
-		if (mapa) {
-			dom_node *elem = (dom_node *)find_in_map(mapa, interpreter->element_offset);
+		if (elem) {
+			dom_html_element_type ty;
+			dom_exception exc = dom_html_element_get_tag_type(elem, &ty);
 
-			if (elem) {
-				dom_html_element_type ty;
-				dom_exception exc = dom_html_element_get_tag_type(elem, &ty);
-
-				if (exc == DOM_NO_ERR && ty != DOM_HTML_ELEMENT_TYPE_SCRIPT) {
-					this_obj = getElement(ctx, elem);
-				}
+			if (exc == DOM_NO_ERR && ty != DOM_HTML_ELEMENT_TYPE_SCRIPT) {
+				this_obj = getElement(ctx, elem);
 			}
 		}
 	}

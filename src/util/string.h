@@ -324,10 +324,10 @@ void free_string_list(LIST_OF(struct string_list_item) *list);
 struct ecmascript_string_list_item {
 	LIST_HEAD_EL(struct ecmascript_string_list_item);
 	struct string string;
-	int element_offset;
+	void *element_node;
 	unsigned int started:1;
 };
-struct string *add_to_ecmascript_string_list(LIST_OF(struct ecmascript_string_list_item) *list, const char *string, int length, int element_offset);
+struct string *add_to_ecmascript_string_list(LIST_OF(struct ecmascript_string_list_item) *list, const char *string, int length, void *element_node);
 
 void free_ecmascript_string_list(LIST_OF(struct ecmascript_string_list_item) *list);
 

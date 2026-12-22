@@ -383,7 +383,7 @@ not_processed:
 			add_to_string(&tmp, import_url);
 			/* Create URL reference onload snippet. */
 			add_to_ecmascript_string_list(&html_context->part->document->onload_snippets,
-				tmp.source, tmp.length, html_top->name - html_context->part->document->text.source);
+				tmp.source, tmp.length, html_context->current_node);
 			done_string(&tmp);
 		}
 
@@ -469,7 +469,7 @@ imported:
 
 	if (html_context->part->document && *html != '^') {
 		add_to_ecmascript_string_list(&html_context->part->document->onload_snippets,
-		                   html, *end - html, html_top->name - html_context->part->document->text.source);
+		                   html, *end - html, html_context->current_node);
 	}
 #endif
 }

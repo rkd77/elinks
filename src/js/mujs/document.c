@@ -308,28 +308,22 @@ mjs_document_get_property_currentScript(js_State *J)
 	fprintf(stderr, "%s:%s\n", __FILE__, __FUNCTION__);
 #endif
 	struct ecmascript_interpreter *interpreter = (struct ecmascript_interpreter *)js_getcontext(J);
-	struct document_view *doc_view = interpreter->vs->doc_view;
-	struct document *document = doc_view->document;
-	void *mapa = (void *)document->element_map;
+	dom_node *elem = (dom_node *)interpreter->element_node;
+	NODEINFO(elem);
 
-	if (mapa) {
-		dom_node *elem = (dom_node *)find_in_map(mapa, interpreter->element_offset);
-		NODEINFO(elem);
+	if (elem) {
+		dom_html_element_type ty;
+		dom_exception exc = dom_html_element_get_tag_type(elem, &ty);
 
-		if (elem) {
-			dom_html_element_type ty;
-			dom_exception exc = dom_html_element_get_tag_type(elem, &ty);
+		if (exc != DOM_NO_ERR) {
+			js_pushnull(J);
+			return;
+		}
+		bool isScript = (ty == DOM_HTML_ELEMENT_TYPE_SCRIPT);
 
-			if (exc != DOM_NO_ERR) {
-				js_pushnull(J);
-				return;
-			}
-			bool isScript = (ty == DOM_HTML_ELEMENT_TYPE_SCRIPT);
-
-			if (isScript) {
-				mjs_push_node(J, elem);
-				return;
-			}
+		if (isScript) {
+			mjs_push_node(J, elem);
+			return;
 		}
 	}
 	js_pushnull(J);
@@ -972,7 +966,7 @@ mjs_document_write_do(js_State *J, int newline)
 	int argc = 1;
 
 	if (argc >= 1) {
-		int element_offset = interpreter->element_offset;
+		void *element_node = interpreter->element_node;
 		struct string string;
 
 		if (init_string(&string)) {
@@ -988,11 +982,11 @@ mjs_document_write_do(js_State *J, int newline)
 				add_to_string(&string, "\n");
 			}
 
-			if (element_offset == interpreter->current_writecode->element_offset) {
+			if (element_node == interpreter->current_writecode->element_node) {
 				add_string_to_string(&interpreter->current_writecode->string, &string);
 				done_string(&string);
 			} else {
-				(void)add_to_ecmascript_string_list(&interpreter->writecode, string.source, string.length, element_offset);
+				(void)add_to_ecmascript_string_list(&interpreter->writecode, string.source, string.length, element_node);
 				done_string(&string);
 				interpreter->current_writecode = interpreter->current_writecode->next;
 			}

@@ -25,7 +25,9 @@ void delete_map(void *m);
 
 void *find_in_map(void *m, int offset);
 
+#if 0
 int find_offset(void *m, void *node);
+#endif
 
 void sort_nodes(void *m);
 

@@ -119,7 +119,7 @@ struct ecmascript_interpreter {
 #endif
 	uttime time_origin;
 	timer_id_T ani;
-	int element_offset;
+	void *element_node;
 	int request;
 	double timestamp;
 	unsigned int changed:1;
@@ -173,7 +173,7 @@ struct ecmascript_interpreter *ecmascript_get_interpreter(struct view_state*vs);
 
 void ecmascript_reset_state(struct view_state *vs);
 
-void ecmascript_eval(struct ecmascript_interpreter *interpreter, struct string *code, struct string *ret, int element_offset);
+void ecmascript_eval(struct ecmascript_interpreter *interpreter, struct string *code, struct string *ret, void *element_node);
 char *ecmascript_eval_stringback(struct ecmascript_interpreter *interpreter, struct string *code);
 
 void ecmascript_timeout_dialog(struct terminal *term, int max_exec_time);

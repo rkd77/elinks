@@ -131,6 +131,7 @@ compare_nodes(const void *a, const void *b)
 	return 0;
 }
 
+#if 0
 int
 find_offset(void *m, void *node)
 {
@@ -148,6 +149,7 @@ find_offset(void *m, void *node)
 	}
 	return item->offset;
 }
+#endif
 
 void
 sort_nodes(void *m)

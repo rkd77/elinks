@@ -374,19 +374,15 @@ check_for_rerender(struct ecmascript_interpreter *interpreter, const char* text)
 
 			foreach(item, interpreter->writecode) {
 				if (item->string.length) {
-					void *mapa = (void *)document->element_map;
+					void *el = item->element_node;
 
-					if (mapa) {
-						void *el = find_in_map(mapa, item->element_offset);
-
-						if (el) {
-							el_insert_before(document, el, &item->string);
-						} else {
-							add_fragment(cached, 0, item->string.source, item->string.length);
-							free_document(document->dom);
-							document->dom = document_parse(document, &item->string);
-							break;
-						}
+					if (el) {
+						el_insert_before(document, el, &item->string);
+					} else {
+						add_fragment(cached, 0, item->string.source, item->string.length);
+						free_document(document->dom);
+						document->dom = document_parse(document, &item->string);
+						break;
 					}
 				}
 			}
@@ -411,14 +407,14 @@ check_for_rerender(struct ecmascript_interpreter *interpreter, const char* text)
 
 void
 ecmascript_eval(struct ecmascript_interpreter *interpreter,
-                struct string *code, struct string *ret, int element_offset)
+                struct string *code, struct string *ret, void *element_node)
 {
 	ELOG
 	if (!is_ecmascript_enabled_for_interpreter(interpreter)) {
 		return;
 	}
 	interpreter->backend_nesting++;
-	interpreter->element_offset = element_offset;
+	interpreter->element_node = element_node;
 #ifdef CONFIG_MUJS
 	mujs_eval(interpreter, code, ret);
 #elif defined(CONFIG_QUICKJS)

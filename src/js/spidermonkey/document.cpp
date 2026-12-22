@@ -468,9 +468,6 @@ document_get_property_currentScript(JSContext *ctx, unsigned int argc, JS::Value
 	struct ecmascript_interpreter *interpreter = (struct ecmascript_interpreter *)JS::GetRealmPrivate(comp);
 
 	struct view_state *vs;
-	struct document_view *doc_view;
-	struct document *document;
-
 	vs = interpreter->vs;
 
 	if (!vs) {
@@ -479,30 +476,23 @@ document_get_property_currentScript(JSContext *ctx, unsigned int argc, JS::Value
 #endif
 		return false;
 	}
-	doc_view = vs->doc_view;
-	document = doc_view->document;
+	dom_node *elem = (dom_node *)interpreter->element_node;
 
-	void *mapa = (void *)document->element_map;
+	if (elem) {
+		NODEINFO(elem);
+		dom_html_element_type ty;
+		dom_exception exc = dom_html_element_get_tag_type(elem, &ty);
 
-	if (mapa) {
-		dom_node *elem = (dom_node *)find_in_map(mapa, interpreter->element_offset);
+		if (exc != DOM_NO_ERR) {
+			args.rval().setNull();
+			return true;
+		}
+		bool isScript = (ty == DOM_HTML_ELEMENT_TYPE_SCRIPT);
 
-		if (elem) {
-			NODEINFO(elem);
-			dom_html_element_type ty;
-			dom_exception exc = dom_html_element_get_tag_type(elem, &ty);
-
-			if (exc != DOM_NO_ERR) {
-				args.rval().setNull();
-				return true;
-			}
-			bool isScript = (ty == DOM_HTML_ELEMENT_TYPE_SCRIPT);
-
-			if (isScript) {
-				JSObject *obj = getNode(ctx, elem);
-				args.rval().setObject(*obj);
-				return true;
-			}
+		if (isScript) {
+			JSObject *obj = getNode(ctx, elem);
+			args.rval().setObject(*obj);
+			return true;
 		}
 	}
 	args.rval().setNull();
@@ -1551,7 +1541,7 @@ document_write_do(JSContext *ctx, unsigned int argc, JS::Value *rval, int newlin
 	JS::CallArgs args = JS::CallArgsFromVp(argc, rval);
 
 	if (argc >= 1) {
-		int element_offset = interpreter->element_offset;
+		void *element_node = interpreter->element_node;
 
 		struct string string;
 
@@ -1568,11 +1558,11 @@ document_write_do(JSContext *ctx, unsigned int argc, JS::Value *rval, int newlin
 			if (newline) {
 				add_to_string(&string, "\n");
 			}
-			if (element_offset == interpreter->current_writecode->element_offset) {
+			if (element_node == interpreter->current_writecode->element_node) {
 				add_string_to_string(&interpreter->current_writecode->string, &string);
 				done_string(&string);
 			} else {
-				(void)add_to_ecmascript_string_list(&interpreter->writecode, string.source, string.length, element_offset);
+				(void)add_to_ecmascript_string_list(&interpreter->writecode, string.source, string.length, element_node);
 				done_string(&string);
 				interpreter->current_writecode = interpreter->current_writecode->next;
 			}
