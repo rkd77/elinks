@@ -2150,8 +2150,7 @@ select_css(struct html_context *html_context, struct html_element *html_element)
 	unit_len_ctx.font_size_default = f_size;
 	unit_len_ctx.font_size_minimum = f_min;
 
-	int offset = html_element->name - html_context->document->text.source;
-	dom_node *el = (dom_node *)find_in_map(html_context->document->element_map, offset);
+	dom_node *el = (dom_node *)html_context->current_node;
 
 	if (!el) {
 		return;
@@ -2395,8 +2394,7 @@ void
 parse_css(struct html_context *html_context, char *name)
 {
 	ELOG
-	int offset = name - html_context->document->text.source;
-	dom_node *el = (dom_node *)find_in_map(html_context->document->element_map, offset);
+	dom_node *el = (dom_node *)html_context->current_node;
 	dom_node *n, *next;
 	dom_exception err;
 
