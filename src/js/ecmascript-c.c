@@ -13,7 +13,6 @@
 #include "dialogs/status.h"
 #include "document/document.h"
 #include "document/libdom/doc.h"
-#include "document/libdom/mapa.h"
 #include "document/libdom/renderer2.h"
 #include "document/view.h"
 #include "js/ecmascript.h"

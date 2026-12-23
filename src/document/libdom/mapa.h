@@ -23,9 +23,9 @@ void *create_new_element_map(void);
 void *create_new_element_map_rev(void);
 void delete_map(void *m);
 
+#if 0
 void *find_in_map(void *m, int offset);
 
-#if 0
 int find_offset(void *m, void *node);
 #endif
 

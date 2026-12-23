@@ -69,7 +69,6 @@
 
 #ifdef CONFIG_LIBDOM
 #include "document/libdom/doc.h"
-#include "document/libdom/mapa.h"
 #endif
 
 #include "main/module.h"
@@ -536,14 +535,6 @@ done_document(struct document *document)
 #ifdef CONFIG_LIBDOM
 	done_string(&document->text);
 	free_document(document->dom);
-
-	if (document->element_map) {
-		delete_map(document->element_map);
-	}
-
-	if (document->element_map_rev) {
-		delete_map(document->element_map_rev);
-	}
 #endif
 	free_list(document->tags);
 	free_list(document->nodes);

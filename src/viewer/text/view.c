@@ -35,7 +35,6 @@
 #include "document/view.h"
 
 #if defined(CONFIG_ECMASCRIPT_SMJS) || defined(CONFIG_QUICKJS) || defined(CONFIG_MUJS)
-#include "document/libdom/mapa.h"
 #include "js/ecmascript-c.h"
 #endif
 

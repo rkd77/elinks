@@ -14,7 +14,6 @@
 #include "config/home.h"
 #include "document/html/internal.h"
 #include "document/libdom/css.h"
-#include "document/libdom/mapa.h"
 #include "document/libdom/corestrings.h"
 #include "network/connection.h"
 #include "util/string.h"

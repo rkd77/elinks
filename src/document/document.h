@@ -251,8 +251,6 @@ struct document {
 #endif
 #ifdef CONFIG_LIBDOM
 	void *dom;
-	void *element_map;
-	void *element_map_rev;
 	struct string text;
 	void *forms_nodeset;
 	struct hash *hh;

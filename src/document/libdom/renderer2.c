@@ -17,7 +17,6 @@
 #include "document/html/renderer.h"
 #include "document/libdom/corestrings.h"
 #include "document/libdom/doc.h"
-#include "document/libdom/mapa.h"
 #include "document/libdom/renderer2.h"
 #include "document/view.h"
 #include "js/libdom/parse.h"
@@ -171,12 +170,6 @@ dump_dom_element(void *mapa, void *mapa_rev, struct string *buf, dom_node *node,
 	}
 
 	add_char_to_string(buf, '<');
-	if (mapa) {
-		save_in_map(mapa, node, buf->length);
-	}
-	if (mapa_rev) {
-		save_offset_in_map(mapa_rev, node, buf->length);
-	}
 
 	/* Get string data and print element name */
 	add_lowercase_to_string(buf, dom_string_data(node_name), dom_string_byte_length(node_name));
@@ -574,20 +567,6 @@ dump_xhtml(struct cache_entry *cached, struct document *document, int parse)
 				return;
 			}
 		}
-		mapa = document->element_map;
-
-		if (mapa) {
-			delete_map(mapa);
-		}
-		mapa = create_new_element_map();
-		document->element_map = (void *)mapa;
-		mapa_rev = document->element_map_rev;
-
-		if (mapa_rev) {
-			delete_map(mapa_rev);
-		}
-		mapa_rev = create_new_element_map_rev();
-		document->element_map_rev = (void *)mapa_rev;
 
 		if (walk_tree(mapa, mapa_rev, &document->text, root, true, 0) == false) {
 			fprintf(stderr, "Failed to complete DOM structure dump.\n");
@@ -595,7 +574,6 @@ dump_xhtml(struct cache_entry *cached, struct document *document, int parse)
 			//dom_node_unref(doc);
 			return;
 		}
-		sort_nodes(mapa_rev);
 		dom_node_unref(root);
 
 		if (parse) {

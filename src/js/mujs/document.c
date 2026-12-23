@@ -27,7 +27,6 @@
 #include "document/forms.h"
 #include "document/libdom/corestrings.h"
 #include "document/libdom/doc.h"
-#include "document/libdom/mapa.h"
 #include "document/view.h"
 #include "js/ecmascript.h"
 #include "js/ecmascript-c.h"

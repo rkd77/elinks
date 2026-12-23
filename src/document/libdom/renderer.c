@@ -17,7 +17,6 @@
 #endif
 #include "document/renderer.h"
 #include "document/libdom/doc.h"
-#include "document/libdom/mapa.h"
 #include "document/libdom/renderer.h"
 #include "document/plain/renderer.h"
 #include "js/libdom/parse.h"
@@ -149,8 +148,6 @@ dump_dom_element(void *mapa, struct string *buf, dom_node *node, int depth)
 	}
 
 	add_char_to_string(buf, '<');
-	save_in_map(mapa, node, buf->length);
-
 	/* Get string data and print element name */
 	add_lowercase_to_string(buf, dom_string_data(node_name), dom_string_byte_length(node_name));
 
@@ -281,12 +278,6 @@ render_source_document_cxx(struct cache_entry *cached, struct document *document
 				return;
 			}
 		}
-		mapa = document->element_map;
-		if (mapa) {
-			delete_map(&mapa);
-		}
-		mapa = create_new_element_map();
-		document->element_map = (void *)mapa;
 
 		if (walk_tree(mapa, &document->text, root, true, 0) == false) {
 			fprintf(stderr, "Failed to complete DOM structure dump.\n");
