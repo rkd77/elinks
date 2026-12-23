@@ -119,7 +119,7 @@ dump_node_element_attribute(struct string *buf, dom_node *node)
 
 
 static bool
-dump_dom_element(void *mapa, void *mapa_rev, struct string *buf, dom_node *node, int depth)
+dump_dom_element(struct string *buf, dom_node *node, int depth)
 {
 	ELOG
 	dom_exception exc;
@@ -215,14 +215,14 @@ dump_dom_element(void *mapa, void *mapa_rev, struct string *buf, dom_node *node,
 }
 
 static bool
-walk_tree(void *mapa, void *mapa_rev, struct string *buf, dom_node *node, bool start, int depth)
+walk_tree(struct string *buf, dom_node *node, bool start, int depth)
 {
 	ELOG
 	dom_exception exc;
 	dom_node *child;
 
 	/* Print this node's entry */
-	if (dump_dom_element(mapa, mapa_rev, buf, node, depth) == false) {
+	if (dump_dom_element(buf, node, depth) == false) {
 		/* There was an error; return */
 		return false;
 	}
@@ -242,7 +242,7 @@ walk_tree(void *mapa, void *mapa_rev, struct string *buf, dom_node *node, bool s
 			dom_node *next_child;
 
 			/* Visit node's descendents */
-			if (walk_tree(mapa, mapa_rev, buf, child, false, depth) == false) {
+			if (walk_tree(buf, child, false, depth) == false) {
 				/* There was an error; return */
 				dom_node_unref(child);
 				return false;
@@ -540,8 +540,6 @@ dump_xhtml(struct cache_entry *cached, struct document *document, int parse)
 	dom_exception exc; /* returned by libdom functions */
 	dom_html_document *doc = NULL; /* document, loaded into libdom */
 	dom_node *root = NULL; /* root element of document */
-	void *mapa = NULL;
-	void *mapa_rev = NULL;
 
 	if (!document->dom) {
 		return;
@@ -568,7 +566,7 @@ dump_xhtml(struct cache_entry *cached, struct document *document, int parse)
 			}
 		}
 
-		if (walk_tree(mapa, mapa_rev, &document->text, root, true, 0) == false) {
+		if (walk_tree(&document->text, root, true, 0) == false) {
 			fprintf(stderr, "Failed to complete DOM structure dump.\n");
 			dom_node_unref(root);
 			//dom_node_unref(doc);
